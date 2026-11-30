@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Les châteaux de l’anglais</title>
+<style>
+:root{--bg:#e6f1ff;--ink:#14233f;--card:#fff;--line:#c5d3ea;--pri:#167a4e;--onpri:#fff;--soft:#e3f4ec;--acc:#f2b01e;--ok:#17804f;--mut:#51628a}
+@media(prefers-color-scheme:dark){:root{--bg:#0e1a33;--ink:#eef3ff;--card:#182b4e;--line:#2d4575;--pri:#4fd08f;--onpri:#06241a;--soft:#1f3b52;--acc:#ffc94a;--ok:#5fdc98;--mut:#a9b8dc}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 ui-rounded,"Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif}
+main{max-width:720px;margin:0 auto;padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+h1{font-size:1.75rem;line-height:1.2;margin:.4em 0}
+h2{font-size:1.2rem;margin:0 0 .3em}
+p{margin:.4em 0}
+.mut{color:var(--mut)}
+.card{background:var(--card);border-radius:18px;padding:18px;margin:12px 0}
+.castle{position:relative;margin-top:26px}
+.castle::before{content:"";position:absolute;left:16px;right:16px;top:-10px;height:12px;background:repeating-linear-gradient(90deg,var(--card) 0 20px,transparent 20px 34px)}
+.castle.lock{opacity:.6}
+.b{display:inline-block;min-height:50px;padding:10px 22px;border:0;border-radius:14px;background:var(--pri);color:var(--onpri);font:inherit;font-weight:700;cursor:pointer;margin:6px 6px 6px 0}
+.b.alt{background:var(--card);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.b.sm{min-height:44px;padding:6px 14px;margin:0 0 0 auto}
+.opt{display:block;width:100%;text-align:left;background:var(--soft);color:var(--ink);box-shadow:inset 0 0 0 2px var(--line)}
+.opt.good{background:var(--ok);color:var(--onpri)}
+.opt:disabled:not(.good){opacity:.45;cursor:default}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.say{display:flex;gap:12px;align-items:center;margin:14px 0}
+.say span{font-size:2.6rem;line-height:1}
+.say p{background:var(--card);padding:12px 16px;border-radius:6px 18px 18px 18px;margin:0}
+.bar{height:10px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--acc)}
+.row{display:flex;align-items:center;gap:14px}
+.em{font-size:2rem}
+.chip{border:0;border-radius:99px;background:var(--soft);color:var(--ink);font:inherit;padding:6px 14px;margin:3px 3px 3px 0;cursor:pointer;min-height:44px}
+label{display:block;font-weight:700;margin:12px 0}
+input:not([type=radio]){display:block;width:100%;min-height:48px;margin-top:4px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg);color:var(--ink);font:inherit}
+fieldset{border:0;padding:0;margin:12px 0}
+.rd{display:inline-flex;align-items:center;gap:8px;margin-right:16px}
+.ch{display:block;width:100%;text-align:left;border:0;color:inherit;font:inherit;cursor:pointer}
+.hero{text-align:center;padding:28px 0}
+.hero .d{font-size:5.5rem;line-height:1}
+nav{position:fixed;z-index:5;left:0;right:0;bottom:0;display:flex;background:var(--card);padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -2px 0 var(--line)}
+nav button{flex:1;min-height:60px;border:0;background:none;color:var(--mut);font:inherit;font-size:.85rem;cursor:pointer}
+nav button.on{color:var(--pri);font-weight:700}
+@media(min-width:700px){nav{bottom:auto;top:0;box-shadow:0 2px 0 var(--line)}main{padding-top:84px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* Frontend seul : aucune donnée n’est envoyée. La progression reste dans le navigateur (localStorage).
+   DONNÉES D’EXEMPLE : les unités seront à remplacer par celles du manuel une fois choisi. */
+const E=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const sh=a=>[...a].sort(()=>Math.random()-.5);
+const $=id=>document.getElementById(id);
+const U={5:[
+{t:"Hello, school!",o:"Connaître les objets de la classe et utiliser « to be ».",v:[["book","le livre","📘"],["pen","le stylo","🖊️"],["bag","le sac","🎒"],["teacher","le professeur","🧑‍🏫"]],gt:"Le verbe « to be »",r:"On dit « I am », « you are », « she is ». Le verbe change selon la personne.",x:["I am a student.","She is my friend."],f:[["I ___ a student.",["am","is","are"],"am","avec « I », la forme est très courte.","Avec « I », on dit « I am »."],["She ___ my friend.",["are","is","am"],"is","pense à she, he, it.","Avec she, he, it, on dit « is »."]]},
+{t:"My family",o:"Nommer les membres de la famille et utiliser « have ».",v:[["mother","la mère","👩"],["father","le père","👨"],["sister","la sœur","👧"],["brother","le frère","👦"]],gt:"Le verbe « have »",r:"« have » va avec I, you, we, they. « has » va avec he, she, it.",x:["I have a brother.","She has a sister."],f:[["I ___ a brother.",["has","have","having"],"have","avec « I », on utilise « have ».","Avec I, on dit « have »."],["She ___ a sister.",["have","has","is"],"has","avec « she », on utilise « has ».","Avec he, she, it, on dit « has »."]]}
+],6:[
+{t:"My day",o:"Parler de sa journée avec le présent simple.",v:[["breakfast","le petit-déjeuner","🥐"],["morning","le matin","🌅"],["homework","les devoirs","📓"],["school bus","le bus scolaire","🚌"]],gt:"Le présent simple",r:"Avec he, she, it, on ajoute un « s » au verbe : « he plays ». Avec I, you, we, they, le verbe ne change pas.",x:["He plays football.","We start at eight."],f:[["He ___ football.",["play","plays","playing"],"plays","avec « he », le verbe prend un « s ».","Avec he, she, it, on ajoute un « s » : « plays »."],["We ___ at eight.",["starts","start","starting"],"start","avec « we », le verbe ne change pas.","Avec I, you, we, they, le verbe ne prend pas de « s »."]]},
+{t:"In the city",o:"Décrire un lieu avec « there is » et « there are ».",v:[["street","la rue","🛣️"],["park","le parc","🌳"],["shop","le magasin","🏪"],["hospital","l’hôpital","🏥"]],gt:"There is et There are",r:"« There is » pour un seul élément, « There are » pour plusieurs.",x:["There is a park.","There are two shops."],f:[["There ___ a park.",["are","is","am"],"is","un seul parc, donc singulier.","Pour un seul élément, on dit « There is »."],["There ___ two shops.",["is","are","be"],"are","il y a deux magasins, donc pluriel.","Pour plusieurs éléments, on dit « There are »."]]}
+]};
+let S={v:"home",role:"",lr:"par",par:null,kid:null,mode:"",lv:5,ui:0,st:0,att:0,fb:"",msg:"",rev:0,cur:null};
+try{Object.assign(S,JSON.parse(localStorage.getItem("chateaux")||"{}"))}catch(e){}
+const sv=()=>{try{localStorage.setItem("chateaux",JSON.stringify({par:S.par,kid:S.kid}))}catch(e){}};
+const res=(L,i)=>S.kid.p[L+"-"+i]||[];
+const done=(L,i)=>[0,1,2,3,4].every(n=>res(L,i)[n]);
+const unlocked=(L,i)=>i==0||done(L,i-1);
+const ic=r=>!r?"⚪":!r.ok?"❌":r.a>1?"💡":"✅";
+const steps=()=>[{k:"L",c:"v"},{k:"X",n:0,t:"q",w:0},{k:"X",n:1,t:"q",w:1},{k:"X",n:2,t:"s",w:2},{k:"L",c:"g"},{k:"X",n:3,t:"f",w:0},{k:"X",n:4,t:"f",w:1}];
+const D=t=>`<div class="say"><span>🐉</span><p>${t}</p></div>`;
+const tts=t=>{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="en-US";u.rate=.85;speechSynthesis.speak(u)};
+
+/* ---------- Exercices ---------- */
+function build(s){const u=U[S.lv][S.ui];let e;
+if(s.t=="f"){const f=u.f[s.w];e={q:f[0],o:sh(f[1]),a:f[2],h:f[3],e:f[4],i:"Complète la phrase."}}
+else{const w=u.v[s.w];
+if(s.t=="s")e={q:w[0],a:w[0],s:1,h:"ça veut dire « "+w[1]+" ». Écoute avec 🔊 puis répète.",e:"Ce mot se dit « "+w[0]+" » ("+w[1]+").",i:"Dis ce mot à voix haute."};
+else e={q:"Que veut dire « "+w[0]+" » ?",o:sh([w[1],...sh(u.v.filter(x=>x!=w)).slice(0,2).map(x=>x[1])]),a:w[1],h:"pense à l’image "+w[2]+".",e:"« "+w[0]+" » veut dire « "+w[1]+" ».",i:"Choisis la bonne réponse."}}
+e.x=[];return e}
+function save(n,r){if(S.rev)return;const k=S.lv+"-"+S.ui,p=S.kid.p[k]=S.kid.p[k]||[],o=p[n];if(!o||(r.ok&&(!o.ok||r.a<o.a)))p[n]=r;sv()}
+/* indice, nouvel essai, autre essai, puis bonne réponse expliquée */
+function judge(ok){const e=S.cur,n=steps()[S.st].n;S.att++;
+if(ok){S.fb="ok";S.msg="Bravo ! 🎉";save(n,{a:S.att,ok:1})}
+else if(S.att==1)S.msg="Pas tout à fait. Indice : "+e.h;
+else if(S.att==2)S.msg="Encore un essai, tu peux y arriver !";
+else{S.fb="end";S.msg="La bonne réponse : « "+e.a+" ». "+e.e;save(n,{a:3,ok:0})}
+draw()}
+function pick(i){const o=S.cur.o[i];if(o!=S.cur.a)S.cur.x.push(o);judge(o==S.cur.a)}
+/* Oral : on vérifie seulement que le mot attendu est reconnu. Un souci de micro ne compte pas comme une erreur. */
+function mic(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(!R){S.cur.nomic=1;S.msg="Ton navigateur n’utilise pas le micro. Écris le mot à la place.";return draw()}
+const a=S.cur.a.toLowerCase();let got=0;
+const bad=()=>{if(got)return;got=1;S.msg="Je n’ai rien entendu. Ce n’est pas une erreur, réessaie !";draw()};
+try{const r=new R();r.lang="en-US";r.maxAlternatives=5;
+r.onresult=ev=>{got=1;judge([...ev.results[0]].some(x=>(" "+x.transcript.toLowerCase().replace(/[^a-z ]/g,"")+" ").includes(" "+a+" ")))};
+r.onerror=bad;r.onend=bad;S.msg="🎤 Je t’écoute…";draw();r.start()}catch(e){bad()}}
+function typed(){judge($("t").value.trim().toLowerCase()==S.cur.a.toLowerCase())}
+
+/* ---------- Parcours ---------- */
+function openU(L,i){S.lv=L;S.ui=i;S.rev=0;go("unit")}
+function start(){const r=res(S.lv,S.ui),ss=steps();let f=S.rev?0:ss.findIndex(s=>s.k=="X"&&!r[s.n]);if(f<0)f=0;if(f>0&&ss[f-1].k=="L")f--;S.st=f;step()}
+function step(){const s=steps()[S.st];if(!s)return go("bilan");S.att=0;S.fb="";S.msg="";if(s.k=="X")S.cur=build(s);go(s.k=="L"?"lesson":"ex")}
+function enter(){S.par=S.par||{name:"Parent"};S.kid=S.kid||{name:"Léa",lv:5,p:{}};S.role=S.lr;go(S.lr=="kid"?"mode":"dash")}
+const tip=v=>S.mode!="parent"?"":`<div class="card"><h2>👨‍👩‍👧 Pour le parent</h2><p>${v?"Lisez chaque mot à voix haute et laissez votre enfant le répéter, sans le corriger sur l’accent.":"Demandez à votre enfant d’expliquer la règle avec ses mots, puis relisez les exemples ensemble."}</p><p><b>À deux :</b> ${v?"chacun son tour, l’un dit le mot en anglais, l’autre le traduit en français.":"inventez ensemble une phrase avec chaque exemple."}</p></div>`;
+
+/* ---------- Écrans ---------- */
+const V={
+home:()=>`<div class="hero"><div class="d">🐉</div><h1>Explore les châteaux de l’anglais</h1><p>Ton dragon t’accompagne de château en château pour apprendre le vocabulaire et la grammaire.</p><button class="b" onclick="go('login')">Se connecter</button><button class="b alt" onclick="go('signup')">Créer un compte parent</button></div>`,
+signup:()=>`<h1>Créer un compte parent</h1><form class="card" onsubmit="S.par={name:E(this.pn.value),email:E(this.em.value)};go('kid');return false"><label>Ton prénom<input name="pn" required autocomplete="given-name"></label><label>E-mail<input name="em" type="email" required autocomplete="email"></label><label>Mot de passe<input type="password" minlength="6" required autocomplete="new-password"></label><button class="b">Continuer</button></form>`,
+kid:()=>`<h1>Crée le profil de ton enfant</h1><form class="card" onsubmit="S.kid={name:E(this.kn.value),pin:this.pin.value,lv:+this.lv.value,p:{}};sv();S.role='kid';go('mode');return false"><label>Prénom de l’enfant<input name="kn" required autocomplete="off"></label><label>Code secret à 4 chiffres<input name="pin" inputmode="numeric" pattern="[0-9]{4}" required autocomplete="off"></label><fieldset><legend><b>Quel programme ?</b></legend><label class="rd"><input type="radio" name="lv" value="5" checked> 5e année</label><label class="rd"><input type="radio" name="lv" value="6"> 6e année</label></fieldset><button class="b">Créer le profil</button></form>`,
+login:()=>`<h1>Se connecter</h1><button class="b ${S.lr=="par"?"":"alt"}" onclick="S.lr='par';draw()">Je suis parent</button><button class="b ${S.lr=="kid"?"":"alt"}" onclick="S.lr='kid';draw()">Je suis élève</button><form class="card" onsubmit="enter();return false">${S.lr=="kid"?`<label>Prénom<input required autocomplete="off"></label><label>Code secret<input type="password" inputmode="numeric" required></label>`:`<label>E-mail<input type="email" required></label><label>Mot de passe<input type="password" required></label>`}<button class="b">Entrer</button><p class="mut">Version de démonstration : n’importe quels identifiants fonctionnent.</p></form>`,
+mode:()=>D(`Salut ${S.kid.name} ! Comment veux-tu apprendre aujourd’hui ?`)+`<button class="card ch" onclick="S.mode='seul';go('learn')"><h2>🧒 J’apprends seul</h2></button><button class="card ch" onclick="S.mode='parent';go('learn')"><h2>👨‍👩‍👧 J’apprends avec un parent</h2><p>Les mêmes activités, avec des conseils pour le parent et des activités à deux.</p></button>`,
+learn:()=>{const k=S.kid,L=k.lv,all=U[L].every((_,i)=>done(L,i));
+return `<h1>Apprendre</h1>`+D(`Salut ${k.name} ! Choisis un château pour continuer ton aventure.`)+U[L].map((u,i)=>{const d=done(L,i),o=unlocked(L,i),c=res(L,i).filter(Boolean).length;
+return `<div class="card castle ${o?"":"lock"}"><h2>${o?(d?"✅":"🏰"):"🔒"} Unité ${i+1} : ${u.t}</h2><p class="mut">Châteaux Vocabulaire et Grammaire, ${c} activités sur 5 terminées</p>${o?`<button class="b" onclick="openU(${L},${i})">${d?"Revoir":c?"Continuer":"Commencer"}</button>`:`<p>Termine l’unité précédente pour la débloquer.</p>`}</div>`}).join("")
++(all?`<div class="card castle"><h2>🎉 ${L==5?"Tu as terminé la 5e année !":"Tu as terminé le programme !"}</h2>${L==5?`<button class="b" onclick="S.kid.lv=6;sv();draw()">Passer à la 6e année</button>`:""}</div>`:"")},
+unit:()=>{const u=U[S.lv][S.ui],r=res(S.lv,S.ui),all=done(S.lv,S.ui);
+return `<h1>Unité ${S.ui+1} : ${u.t}</h1><p>${u.o}</p><div class="card castle"><h2>🏰 Château Vocabulaire</h2><p>Leçon, puis ${[0,1,2].map(n=>ic(r[n])).join(" ")}</p></div><div class="card castle"><h2>🏰 Château Grammaire</h2><p>Leçon, puis ${[3,4].map(n=>ic(r[n])).join(" ")}</p></div><button class="b" onclick="start()">${all?"Revoir l’unité":r.some(Boolean)?"Continuer":"Commencer"}</button><button class="b alt" onclick="go('learn')">Retour</button>`},
+lesson:()=>{const u=U[S.lv][S.ui],v=steps()[S.st].c=="v";
+return `<p class="mut">Château ${v?"Vocabulaire":"Grammaire"}, unité ${S.ui+1}</p><h1>${v?"Les mots à découvrir":u.gt}</h1>`+D(v?"Écoute chaque mot, puis répète-le à voix haute !":"Lis bien la règle, puis on s’entraîne.")
++(v?u.v.map(w=>`<div class="card row"><span class="em">${w[2]}</span><div><b>${w[0]}</b><br><span class="mut">${w[1]}</span></div><button class="b sm" aria-label="Écouter ${w[0]}" onclick="tts('${w[0]}')">🔊</button></div>`).join(""):`<div class="card"><p>${u.r}</p></div>`+u.x.map(t=>`<div class="card row"><b>${t}</b><button class="b sm" aria-label="Écouter la phrase" onclick="tts('${t}')">🔊</button></div>`).join(""))
++tip(v)+`<button class="b" onclick="S.st++;step()">C’est parti !</button>`},
+ex:()=>{const e=S.cur,n=steps()[S.st].n,fin=S.fb;
+return `<p class="mut">Château ${n<3?"Vocabulaire":"Grammaire"}, activité ${n+1} sur 5</p><div class="bar"><i style="width:${(n+(fin?1:0))*20}%"></i></div>`+D(S.msg||e.i)
++`<div class="card"><h2>${e.q}</h2>`+(e.s?`<button class="b alt" onclick="tts('${e.a}')">🔊 Écouter</button>${fin?"":`<button class="b" onclick="mic()">🎤 Parler</button>`}${e.nomic&&!fin?`<label>Écris le mot<input id="t" autocomplete="off"></label><button class="b" onclick="typed()">Valider</button>`:""}`:e.o.map((o,i)=>`<button class="b opt${fin&&o==e.a?" good":""}" ${fin||e.x.includes(o)?"disabled":""} onclick="pick(${i})">${o}</button>`).join(""))+`</div>`
++(S.mode=="parent"?`<p class="mut">Parent : laissez d’abord votre enfant répondre seul, aidez-le après l’indice.</p>`:"")
++(fin?`<button class="b" onclick="S.st++;step()">${S.st>=6?"Voir mon bilan":"Suivant"}</button>`:"")},
+bilan:()=>{const r=res(S.lv,S.ui);
+return S.rev?`<h1>Révision terminée 🎉</h1>`+D("Bien joué ! Tu peux réviser autant que tu veux.")+`<button class="b" onclick="go('rev')">Retour à Je révise</button>`
+:`<h1>Bilan de l’unité ${S.ui+1}</h1>`+D("Bravo, tu as terminé cette unité !")+`<div class="card">${["Vocabulaire 1","Vocabulaire 2","Prononciation","Grammaire 1","Grammaire 2"].map((t,n)=>`<p>${ic(r[n])} ${t}</p>`).join("")}</div><p class="mut">✅ réussi, 💡 réussi avec indice, ❌ correction vue</p><button class="b" onclick="start()">Revoir l’unité</button><button class="b" onclick="go('learn')">Continuer l’aventure</button>`},
+rev:()=>{const l=[5,6].flatMap(L=>U[L].map((u,i)=>[L,i,u]).filter(([L,i])=>res(L,i).some(Boolean)));
+return `<h1>Je révise</h1>`+(!l.length?D("Tu n’as encore rien à réviser. Visite d’abord un château dans « Apprendre » !"):l.map(([L,i,u])=>`<div class="card castle"><h2>${L}e année, unité ${i+1} : ${u.t}</h2><p><b>🏰 Vocabulaire</b></p>${u.v.map(w=>`<button class="chip" onclick="tts('${w[0]}')">🔊 ${w[0]} = ${w[1]}</button>`).join("")}<p><b>🏰 Grammaire : ${u.gt}</b></p><p>${u.r}</p><button class="b" onclick="S.lv=${L};S.ui=${i};S.rev=1;start()">Refaire les exercices</button></div>`).join(""))},
+dash:()=>{const k=S.kid,L=k.lv,t=U[L].length,d=U[L].filter((_,i)=>done(L,i)).length,a=Object.values(k.p).flat().filter(Boolean).length;
+return `<h1>Bonjour ${S.par.name} 👋</h1><div class="card"><h2>🐉 ${k.name}, ${L}e année</h2><p>${d} unités terminées sur ${t}, ${a} activités réalisées.</p><div class="bar"><i style="width:${d/t*100}%"></i></div></div><button class="b" onclick="go('suivi')">Voir le suivi détaillé</button>`},
+suivi:()=>`<h1>Suivi de ${S.kid.name}</h1><p class="mut">⚪ à faire, ✅ réussi, 💡 réussi avec indice, ❌ correction vue</p>`+[5,6].flatMap(L=>U[L].map((u,i)=>{const r=res(L,i),c=r.filter(Boolean).length;
+return `<div class="card"><h2>${L}e année, unité ${i+1} : ${u.t}</h2><p>${done(L,i)?"Terminée":c?"En cours":"Pas commencée"}</p><p>Vocabulaire ${[0,1,2].map(n=>ic(r[n])).join(" ")}<br>Grammaire ${[3,4].map(n=>ic(r[n])).join(" ")}</p></div>`})).join(""),
+compte:()=>`<h1>Compte et accès</h1><div class="card"><h2>👤 Parent</h2><p>${S.par.name}${S.par.email?", "+S.par.email:""}</p></div><div class="card"><h2>🐉 Enfant</h2><p>${S.kid.name}, ${S.kid.lv}e année</p><p class="mut">Accès de l’enfant : prénom et code secret.</p><button class="b" onclick="S.role='kid';go('mode')">Ouvrir l’espace enfant</button></div>`
+};
+const nav=(a,c)=>"<nav>"+a.map(([v,i,t])=>`<button class="${v==c?"on":""}" onclick="go('${v}')">${i}<br>${t}</button>`).join("")+"</nav>";
+function go(v){S.v=v;if(v=="home")S.role="";if(v=="learn"||v=="rev")S.rev=0;draw()}
+function draw(){const kv=["learn","unit","lesson","ex","bilan","rev"],pv=["dash","suivi","compte"];let n="";
+if(kv.includes(S.v))n=nav([["learn","🏰","Apprendre"],["rev","📚","Je révise"],["home","🚪","Quitter"]],S.rev?"rev":S.v=="rev"?"rev":"learn");
+else if(pv.includes(S.v))n=nav([["dash","🏠","Tableau de bord"],["suivi","📊","Suivi"],["compte","👤","Compte"],["home","🚪","Quitter"]],S.v);
+$("app").innerHTML=n+"<main>"+V[S.v]()+"</main>";scrollTo(0,0)}
+draw();
+</script>
+</body>
+</html>
